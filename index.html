@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinh Trần</title>
+<meta name="description" content="Vinh Trần, Videographer & Editor. Portfolio quay phim và dựng phim: phim ngắn, TVC, sự kiện, phóng sự, video ngắn.">
+<meta property="og:title" content="Vinh Trần, Videographer & Editor">
+<meta property="og:image" content="https://vinhtranxbnhi.github.io/anh/phim-1.jpg">
+<meta property="og:url" content="https://vinhtranxbnhi.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Phudu:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a href="#top" class="ten">Vinh Trần</a>
+  <nav>
+    <a href="#san-pham" data-vi="Sản phẩm" data-en="Work">Sản phẩm</a>
+    <a href="#ve-minh" data-vi="Về mình" data-en="About">Về mình</a>
+    <a href="#lien-he" data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
+    <button id="ngon-ngu" type="button" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="top">
+<section class="mo">
+  <video id="reel" muted loop playsinline preload="none" poster="anh/phim-1.jpg" aria-label="Showreel"></video>
+  <div class="mo-chu">
+    <h1>Vinh Trần</h1>
+    <p>Videographer &amp; Editor</p>
+    <a class="nut" href="#san-pham" data-vi="Xem sản phẩm" data-en="See the work">Xem sản phẩm</a>
+  </div>
+  <div class="tl">
+    <p id="tl-ten" aria-live="off"></p>
+    <div class="tl-day" id="tl"><i id="kim"></i></div>
+  </div>
+</section>
+
+<section class="phim" id="phim">
+  <div class="phim-chu">
+    <h2>Chúng Ta <br>Đang Lớn</h2>
+    <div>
+      <p data-vi="Phim ngắn. Director of Photography: Vinh Trần." data-en="Short film. Director of Photography: Vinh Trần.">Phim ngắn. Director of Photography: Vinh Trần.</p>
+      <button class="nut" id="xem-phim" type="button" data-vi="Xem phim" data-en="Watch the film" hidden>Xem phim</button>
+    </div>
+  </div>
+  <div class="san"><img id="san" src="anh/phim-1.jpg" width="1600" height="900" alt="Khung hình trong phim Chúng Ta Đang Lớn"></div>
+  <div class="mau" id="mau" aria-hidden="true"></div>
+  <div class="cuon" id="cuon" role="group" aria-label="Chọn khung hình"></div>
+</section>
+
+<section class="sp" id="san-pham">
+  <div class="tuong">
+    <h2 data-vi="Sản phẩm" data-en="Work">Sản phẩm</h2>
+    <div class="loc" id="loc" role="group" aria-label="Lọc theo mảng"></div>
+  </div>
+  <div class="luoi ngang" id="ngang"></div>
+  <p class="nhan" id="nhan" data-vi="Video ngắn: nhận quay và dựng trọn gói" data-en="Short videos: shooting and editing, start to finish">Video ngắn: nhận quay và dựng trọn gói</p>
+  <div class="luoi doc" id="doc"></div>
+</section>
+
+<section class="ve" id="ve-minh">
+  <div class="ve-anh">
+    <img class="v1" src="anh/vinh.jpg" width="800" height="1200" loading="lazy" alt="Chân dung Vinh Trần">
+    <img class="v2" src="anh/lam-viec-1.jpg" width="1200" height="800" loading="lazy" alt="Vinh Trần đang quay sự kiện">
+    <img class="v3" src="anh/lam-viec-2.jpg" width="1200" height="675" loading="lazy" alt="Vinh Trần trên phim trường">
+  </div>
+  <div class="ve-chu">
+    <h2 data-vi="Về mình" data-en="About">Về mình</h2>
+    <p class="to" data-vi="Mình là Vinh Trần, freelance Videographer &amp; Editor. Hướng đi của mình là Director of Photography." data-en="I'm Vinh Trần, a freelance Videographer &amp; Editor working toward Director of Photography.">Mình là Vinh Trần, freelance Videographer &amp; Editor. Hướng đi của mình là Director of Photography.</p>
+    <p data-vi="Nhận quay lẻ, dựng lẻ hoặc trọn gói cho sự kiện, TVC, phóng sự và video ngắn của thương hiệu." data-en="Available for shooting, editing or both: events, TVCs, documentary pieces and short brand videos.">Nhận quay lẻ, dựng lẻ hoặc trọn gói cho sự kiện, TVC, phóng sự và video ngắn của thương hiệu.</p>
+  <dl class="credit">
+    <dt>Director of Photography</dt><dd>Chúng Ta Đang Lớn</dd>
+    <dt>Main Camera, Drone Operator</dt><dd>TVC Thép Bảo Tín</dd>
+    <dt>Camera Assistant</dt><dd>Canon Fashion Runway</dd>
+    <dt>Interview Camera Operator</dt><dd data-vi="Tuyển thủ PUBG" data-en="PUBG pro players">Tuyển thủ PUBG</dd>
+    <dt data-vi="Thiết bị" data-en="Gear">Thiết bị</dt><dd class="may" id="may">Sony A7 IV, Tamron 28-75 G2<br>DJI RS 3, DJI Action 4<br>Hollyland Lark Max 2, Comica VM30<br>SmallRig AD-01, Ulanzi VL200</dd>
+  </dl>
+  </div>
+</section>
+
+<section class="lh" id="lien-he">
+  <img src="anh/lien-he.jpg" width="1800" height="1200" loading="lazy" alt="">
+  <div class="lh-chu">
+    <h2 data-vi="Làm việc cùng nhau nhé" data-en="Let's work together">Làm việc cùng nhau nhé</h2>
+    <a class="so" href="tel:+84902478528">0902 478 528</a>
+    <a class="thu" href="mailto:vinhcaongtr2610@gmail.com">vinhcaongtr2610@gmail.com</a>
+    <div class="kenh">
+      <a class="nut" href="https://zalo.me/0902478528" target="_blank" rel="noopener">Zalo</a>
+      <a href="https://www.facebook.com/share/1BQNJcq2JP/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.youtube.com/@CaoVinhNGTR" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/caoovihh__" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@caodinhyeubaonhi" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="xem" aria-label="Video">
+  <button id="dong" type="button" aria-label="Đóng">✕</button>
+  <div id="khung"></div>
+  <div id="phan"></div>
+  <p id="xem-ten"></p>
+</dialog>
+<script src="cau-hinh.js"></script>
+<script src="web.js"></script>
+</body>
+</html>
