@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav a:hover,.nav button:hover{color:var(--cam)}
 
 /* Mở đầu */
-.mo{position:relative;height:100svh;min-height:520px;max-height:1100px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.mo{position:relative;height:var(--cao,100svh);min-height:520px;max-height:1100px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .mo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mo::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e151480,#0e151400 20%,#0e151400 42%,#0e1514e6 82%,#0e1514)}
 .mo-chu,.tl{position:relative;z-index:1;padding-inline:var(--le)}
@@ -137,8 +137,8 @@ dialog::backdrop{background:#060a0af5}
 #khung iframe,#khung video{width:100%;height:100%;border:0;display:block;object-fit:contain}
 #dong{position:fixed;top:10px;right:14px;width:46px;height:46px;border-radius:3px;border:0;background:var(--cam);color:#1b0d06;font-size:18px;z-index:2}
 
-/* Ảnh trôi nhẹ khi cuộn, trình duyệt cũ thì đứng yên */
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+/* Ảnh trôi nhẹ khi cuộn, chỉ trên máy tính */
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){@supports(animation-timeline:view()){
   .san img{animation:mo-man linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
   .v2,.v3{animation:troi linear both;animation-timeline:view()}
   .v3{animation-name:troi2}
@@ -167,9 +167,20 @@ dialog::backdrop{background:#060a0af5}
   .doc .trong{font-size:9vw}
   .ve{grid-template-columns:minmax(0,1fr)}
   .so{font-size:15.4vw}
-  .lh{min-height:min(100svh,800px)}
+  .lh{min-height:min(var(--cao,100svh),800px)}
   .lh>img{object-position:44% 0;height:84%}
   .nav a:not(.ten){font-size:14px}.nav nav{gap:14px}
 }
 @media(max-width:430px){.nav nav a[href="#ve-minh"]{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Màn cảm ứng: không lớp phủ cố định, không hiệu ứng theo tay cuộn, để lướt mượt. Hạt phim nằm sẵn trong nền */
+@media(hover:none),(pointer:coarse){
+  html{scroll-behavior:auto}
+  body::after{display:none}
+  body{background:url(anh/hat-nhe.png) var(--nen)}
+  .phim{background:url(anh/hat-nhe.png),linear-gradient(var(--nen),var(--tong) 46%,var(--nen));transition:none}
+  .ve{background:url(anh/hat-nhe.png) var(--kem)}
+  .the img,.nav{transition:none}
+  .the:hover img{transform:none}
+}

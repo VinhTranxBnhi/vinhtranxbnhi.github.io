@@ -1,5 +1,9 @@
 {
 const $ = s => document.querySelector(s);
+// Giữ nguyên chiều cao màn đầu khi thanh địa chỉ thu vào hay hiện ra, nếu không cả trang bị đẩy lên xuống lúc lướt
+let rong = 0;
+const cao = () => { const r = document.documentElement.clientWidth; if (r !== rong) { rong = r; document.documentElement.style.setProperty('--cao', innerHeight + 'px') } };
+if (matchMedia('(hover:none),(pointer:coarse)').matches) { cao(); addEventListener('resize', cao) }
 const A = p => (window.ANH || {})[p] || p;   // bản gộp một file để ảnh trong window.ANH
 const MANG = {
   'tat-ca': ['Tất cả','All'], phim: ['Phim','Film'], tvc: ['TVC','TVC'],
@@ -136,10 +140,11 @@ $('#tl').prepend(...CLIP.map((c, k) => {
   const b = document.createElement('button'); b.type = 'button'; b.style.flexGrow = c[0]; b.setAttribute('aria-label', c[1]);
   b.style.backgroundImage = `url("${A('anh/timeline.jpg')}")`; b.style.backgroundPosition = k * 10 + '% 50%';
   b.onclick = () => { if (reel.src) { reel.currentTime = c.t + .05; nhip() } }; return b }));
-let cu = -1;
+let cu = -1, dai = 0;
+new ResizeObserver(e => dai = e[0].contentRect.width).observe($('#tl'));
 function nhip() {
   const t = reel.currentTime || 0, k = Math.max(0, CLIP.findLastIndex(c => t >= c.t));
-  $('#kim').style.transform = `translateX(${t / TONG * $('#tl').clientWidth}px)`;
+  $('#kim').style.transform = `translateX(${t / TONG * dai}px)`;
   if (k !== cu) { cu = k; $('#tl-ten').textContent = CLIP[k][1]; document.querySelectorAll('#tl button').forEach((b, i) => b.classList.toggle('dang', i === k)) }
   if (!reel.paused) requestAnimationFrame(nhip);
 }
