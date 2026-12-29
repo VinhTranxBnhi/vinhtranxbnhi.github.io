@@ -66,6 +66,9 @@ h1{font-size:clamp(82px,19.5vw,330px);font-weight:800;line-height:.86;grid-colum
 .loc a{display:inline-flex;align-items:center;min-height:46px;text-decoration:none;font:600 clamp(20px,2.1vw,30px) var(--tay)}
 .loc a:hover{color:var(--cam)}
 .loc a[aria-current]{text-decoration:underline 4px var(--cam);text-underline-offset:7px}
+.khach{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px clamp(16px,2.2vw,34px);margin-top:clamp(26px,3vw,44px)}
+.khach span{flex-basis:100%;font-size:15px;color:var(--kem)}
+.khach b{font:600 clamp(18px,1.7vw,25px)/1.3 var(--tay);white-space:nowrap}
 .luoi{display:grid;padding-inline:var(--le);align-items:start}
 .luoi:empty{display:none}
 .ngang{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(30px,4.4vw,72px) clamp(12px,1.8vw,28px);margin-top:-30px}
