@@ -11,6 +11,17 @@ const MANG = {
 // Cột vai_tro: ghép bằng dấu +, ví dụ dop+camop+dung. Để trống thì không hiện vai trò
 const VAI = { dop: 'DOP', camop: 'Camera Operator', quay: 'Camera Operator', dung: 'Editor' };   // chức danh luôn để tiếng Anh
 const vai = s => (s || '').split('+').map(v => VAI[v.trim()]).filter(Boolean).join(', ');
+// Chuyển động khi lướt: phần nào vào khung hình thì "nắng hé" một lần rồi đứng yên. Máy bật giảm chuyển động thì tắt hẳn
+const DONG = !matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window;
+if (DONG) document.documentElement.classList.add('dong');
+const heSang = DONG && new IntersectionObserver(E => {
+  for (const e of E) if (e.isIntersecting || e.boundingClientRect.top < 0) {
+    heSang.unobserve(e.target);
+    // các ô cùng hàng hiện lệch nhau rất ít, từ trái sang phải như nắng lan
+    e.target.style.setProperty('--tre', Math.round(e.boundingClientRect.left / innerWidth * 260) + 'ms'); e.target.classList.add('sang');
+  }
+}, { rootMargin: '0px 0px -9% 0px' });
+const theoDoi = E => { if (DONG) for (const e of E) heSang.observe(e) };
 let en = 0, mang = 'tat-ca', DS = [];
 try { en = localStorage.getItem('ngon-ngu') === 'en' ? 1 : 0 } catch {}
 
@@ -42,10 +53,16 @@ function don() {
   $('#khung').replaceChildren(); $('#phan').replaceChildren();
 }
 function hien(d, e) {
-  don();
+  const tu = nguonBia; nguonBia = null; don();
   $('#khung').className = d.khung; $('#khung').replaceChildren(e); $('#xem-ten').textContent = ten(d);
   $('#reel').pause(); if (!$('#xem').open) $('#xem').showModal();
+  // ảnh bìa lớn dần thành khung phát, để mắt không bị ngắt
+  if (DONG && tu?.isConnected) {
+    const a = tu.getBoundingClientRect(), b = $('#khung').getBoundingClientRect();
+    $('#khung').animate([{ transformOrigin: '0 0', transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 720, easing: 'cubic-bezier(.3,0,.1,1)' });
+  }
 }
+let nguonBia = null;
 function chieu(d, T) {
   const bao = t => { const p = document.createElement('p'); p.className = 'bao'; p.textContent = t; return p };
   if (window.VIDEO && !T.every(x => VIDEO[x])) return hien(d, bao('Bản xem thử không kèm video này. Video nằm sẵn trong thư mục web.'));
@@ -81,7 +98,7 @@ function the(d) {
   const t = document.createElement('b'); t.textContent = ten(d);
   const v = document.createElement('small'); v.textContent = [MANG[d.mang]?.[en], vai(d.vai_tro), d.cung && (en ? 'with ' : 'cùng ') + d.cung].filter(Boolean).join(' · ');
   b.append(k, t, v);
-  if (y || gd(d.link) || tep(d.link).length) b.onclick = () => mo(d); else b.disabled = true;
+  if (y || gd(d.link) || tep(d.link).length) b.onclick = () => { nguonBia = k; mo(d) }; else b.disabled = true;
   return b;
 }
 function ve() {
@@ -93,15 +110,23 @@ function ve() {
   $('#loc').replaceChildren(...Object.keys(MANG).filter(m => m === 'tat-ca' || co.has(m)).map(m => {
     const a = document.createElement('a'); a.href = '#' + m; a.textContent = MANG[m][en];
     if (m === mang) a.setAttribute('aria-current', 'true');
-    a.onclick = e => { e.preventDefault(); history.replaceState(null, '', '#' + m); mang = m; ve() };
+    a.onclick = e => { e.preventDefault(); history.replaceState(null, '', '#' + m); if (m === mang) return; mang = m; doiLuoi() };
     return a;
   }));
   const L = DS.filter(d => mang === 'tat-ca' || d.mang === mang);
   $('#ngang').replaceChildren(...L.filter(d => d.khung !== 'doc').map(the));
   $('#nhan').hidden = !L.some(d => d.khung === 'doc');
   $('#doc').replaceChildren(...L.filter(d => d.khung === 'doc').map(the));
+  theoDoi(document.querySelectorAll('.the'));
   const f = DS.find(d => d.mang === 'phim' && d.vai_tro === 'dop' && (yt(d.link) || tep(d.link).length));
   $('#xem-phim').hidden = !f; $('#xem-phim').onclick = () => mo(f);
+}
+// Đổi mảng: lưới tối đi rồi các ô mới sáng dần lên
+let hen = 0;
+function doiLuoi() {
+  if (!DONG) return ve();
+  document.querySelectorAll('#loc a').forEach(a => a.getAttribute('href') === '#' + mang ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  $('#san-pham').classList.add('doi'); clearTimeout(hen); hen = setTimeout(() => { ve(); $('#san-pham').classList.remove('doi') }, 320);
 }
 $('#ngon-ngu').onclick = () => { en = 1 - en; try { localStorage.setItem('ngon-ngu', en ? 'en' : 'vi') } catch {} ve() };
 
@@ -115,6 +140,13 @@ addEventListener('hashchange', theoLink);
 // Phim: bấm khung nào thì sân khấu, bảng màu và nền đổi theo khung đó
 const MAU = {1:['#2b3b32','#3e554d','#617e7b','#8fa6a6'],2:['#6d5131','#a08166','#c0a68c','#d2c3b8','#e2d9d0'],3:['#354952','#8f5036','#61727b','#b77553','#c1d4d4'],4:['#172234','#36423d','#486865','#63817b','#8badab'],5:['#293927','#684e2e','#828765','#acbaa2','#d5e0d4'],6:['#1c201d','#3f3124','#7b4d28','#8e7147'],7:['#1c1f23','#2f363b','#3c5158','#516b72'],8:['#446431','#729758','#94b27c','#b8d09d','#d5e6bb']};
 function khung(n) {
+  // ảnh cũ nằm lại phía trên và tan dần, không cắt cụp
+  const cu = $('#san');
+  if (DONG && cu.complete && cu.naturalWidth && !cu.src.endsWith(`phim-${n}.jpg`)) {
+    const g = cu.cloneNode(); g.removeAttribute('id'); g.alt = ''; g.className = 'tan'; cu.after(g);
+    const tan = () => g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-in-out', fill: 'forwards' }).finished.finally(() => g.remove());
+    cu.addEventListener('load', tan, { once: true }); setTimeout(() => { if (g.isConnected && !g.getAnimations().length) g.remove() }, 4000);
+  }
   $('#san').src = A(`anh/phim-${n}.jpg`);
   $('#mau').replaceChildren(...MAU[n].map(c => { const s = document.createElement('span'); s.style.background = c; return s }));
   $('.phim').style.setProperty('--tong', MAU[n][n === 2 || n === 8 ? 0 : 1]);
@@ -171,5 +203,6 @@ async function lay() {
   }
   return '';
 }
+theoDoi(document.querySelectorAll('.phim-chu,.san,.mau,.cuon,.tuong,.nhan,.v1,.v2,.v3,.ve-chu h2,.ve-chu p,.credit dt,.credit dd,.lh'));
 lay().then(t => { DS = docCSV(t).filter(d => d.hien?.toLowerCase() !== 'khong'); ve(); theoLink() });
 }
