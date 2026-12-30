@@ -127,12 +127,20 @@ khung(1);
 
 // Showreel: chỉ chạy khi đang nhìn thấy; máy tiết kiệm dữ liệu hoặc giảm chuyển động thì để ảnh
 const reel = $('#reel'); let thay = false;
-const dung = matchMedia('(max-aspect-ratio:3/4)').matches;
+// Ba bản showreel riêng: iPad dọc (3:4), điện thoại (9:16), màn ngang (16:9)
+const MQ_IPAD = matchMedia('(min-width:700px) and (max-aspect-ratio:9/10)'), MQ_DOC = matchMedia('(max-aspect-ratio:3/4)');
+const banNao = () => MQ_IPAD.matches ? 'ipad' : MQ_DOC.matches ? 'doc' : 'ngang';
+let ban = banNao();
 // Đổi ảnh hoặc video đầu trang thì tăng MOI, để máy đã xem không giữ bản cũ
-const MOI = '?v=5', M = p => (window.ANH || {})[p] || p + MOI;
-reel.poster = M(dung ? 'anh/mo-doc.jpg' : 'anh/mo-ngang.jpg');
+const MOI = '?v=6', M = p => (window.ANH || {})[p] || p + MOI;
+const ANH_CHO = { ipad: 'anh/mo-ipad.jpg', doc: 'anh/mo-doc.jpg', ngang: 'anh/mo-ngang.jpg' };
+reel.poster = M(ANH_CHO[ban]);
+// bản gộp một file không kèm bản iPad thì dùng bản điện thoại
+const nguon = () => ban === 'ngang' ? window.REEL || 'video/showreel.mp4' + MOI : ban === 'ipad' && !window.REEL_DOC ? 'video/showreel-ipad.mp4' + MOI : window.REEL_DOC || 'video/showreel-doc.mp4' + MOI;
+// xoay máy thì đổi đúng bản
+for (const q of [MQ_IPAD, MQ_DOC]) q.addEventListener('change', () => { const moi = banNao(); if (moi === ban) return; ban = moi; reel.poster = M(ANH_CHO[ban]); if (reel.src) { reel.src = nguon(); phat() } });
 const tinh = matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData;
-function phat() { if (thay && !tinh && !$('#xem').open) { if (!reel.src) reel.src = dung ? window.REEL_DOC || 'video/showreel-doc.mp4' + MOI : window.REEL || 'video/showreel.mp4' + MOI; reel.play().catch(() => {}) } else reel.pause() }
+function phat() { if (thay && !tinh && !$('#xem').open) { if (!reel.src) reel.src = nguon(); reel.play().catch(() => {}) } else reel.pause() }
 const io = new IntersectionObserver(e => { thay = e[0].isIntersecting; phat() }, { threshold: .15 }); io.observe(reel);
 // Timeline của showreel: mỗi clip là một cảnh, bấm để nhảy tới, dòng chữ báo cảnh thuộc sản phẩm nào
 const F = 'Chúng Ta Đang Lớn', N = 'Recap ON AIR NOI';

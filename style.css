@@ -185,6 +185,39 @@ dialog::backdrop{background:#060a0af5}
 @media(max-width:430px){.nav nav a[href="#ve-minh"]{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
+/* iPad dọc: bố cục riêng, đặt sau phần điện thoại để thắng nó ở các iPad dưới 761px */
+@media(min-width:700px) and (max-aspect-ratio:9/10){
+  .nav a:not(.ten){font-size:18px}.nav nav{gap:28px}
+  .mo{max-height:none}
+  .mo-chu{grid-template-columns:1fr auto;justify-items:start;gap:0 30px;margin-bottom:34px}
+  .mo-chu .nut{justify-self:end}
+  h1{font-size:21.4vw}
+  .mo-chu p{font-size:27px}
+  .tl{padding-bottom:30px}
+  #tl-ten{font-size:17px}
+  .phim-chu{flex-direction:column;align-items:start;gap:20px;margin-bottom:34px}
+  .phim-chu h2{font-size:16vw;margin-bottom:0}
+  .phim-chu div{order:0;max-width:none;margin:0;font-size:22px}
+  .san,.mau{margin-left:0}.san img{aspect-ratio:4/3}
+  .cuon button{flex-basis:170px}
+  .doc{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .doc .the:nth-child(n){transform:none}
+  .doc .the:nth-child(3n+2){transform:translateY(48px)}
+  .doc{padding-bottom:60px}
+  .doc .the b{font-size:21px}
+  .ve{grid-template-columns:minmax(0,1fr)}
+  .ve-anh{width:86%;justify-self:center}
+  .ve-chu p{max-width:none}
+  .lh{min-height:min(var(--cao,100svh),1100px)}
+  .lh>img{object-position:44% 0;height:86%}
+  .lh::after{background:linear-gradient(#0e151400 30%,#0e1514d9 72%,#0e1514 85%)}
+  .lh h2{font-size:42px}
+  .so{font-size:11vw}
+  .kenh{gap:14px 40px}
+  .kenh a:not(.nut),.thu{font-size:22px}
+  .kenh .nut{font-size:20px;padding-inline:34px}
+}
+
 /* Màn cảm ứng: không lớp phủ cố định, không hiệu ứng theo tay cuộn, để lướt mượt. Hạt phim nằm sẵn trong nền */
 @media(hover:none),(pointer:coarse){
   html{scroll-behavior:auto}
