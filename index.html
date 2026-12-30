@@ -12,7 +12,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Phudu:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
+<script>
+// Cảnh mở đầu: giấu nút và menu ngay từ đầu để không nháy. Vào thẳng một mục, máy giảm chuyển động hay tiết kiệm dữ liệu thì bỏ qua
+if (!location.hash && !matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('mo-dau', 'mo-dau-toi');
+</script>
 </head>
 <body>
 <header class="nav">
@@ -28,6 +32,7 @@
 <main id="top">
 <section class="mo">
   <video id="reel" muted loop playsinline preload="none" poster="anh/mo-ngang.jpg" aria-label="Showreel"></video>
+  <video id="mo-dau" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="mo-chu">
     <h1>Vinh Trần</h1>
     <p>Videographer &amp; Editor</p>
@@ -95,6 +100,7 @@
       <a href="https://www.instagram.com/caoovihh__" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.tiktok.com/@caodinhyeubaonhi" target="_blank" rel="noopener">TikTok</a>
     </div>
+    <p class="nguon"><span data-vi="Cảnh mở đầu dùng lens 3D" data-en="Opening scene uses the 3D lens">Cảnh mở đầu dùng lens 3D</span> <a href="https://sketchfab.com/3d-models/cinema-camera-e1fec87c8ae0487f964d20de2559aa62" target="_blank" rel="noopener">Cinema Camera</a> <span data-vi="của re1monsen, có chỉnh sửa," data-en="by re1monsen, modified,">của re1monsen, có chỉnh sửa,</span> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
   </div>
 </section>
 </main>
@@ -106,6 +112,6 @@
   <p id="xem-ten"></p>
 </dialog>
 <script src="cau-hinh.js"></script>
-<script src="web.js?v=6"></script>
+<script src="web.js?v=7"></script>
 </body>
 </html>

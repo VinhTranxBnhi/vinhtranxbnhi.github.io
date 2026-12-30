@@ -170,9 +170,32 @@ reel.poster = M(ANH_CHO[ban]);
 // bản gộp một file không kèm bản iPad thì dùng bản điện thoại
 const nguon = () => ban === 'ngang' ? window.REEL || 'video/showreel.mp4' + MOI : ban === 'ipad' && !window.REEL_DOC ? 'video/showreel-ipad.mp4' + MOI : window.REEL_DOC || 'video/showreel-doc.mp4' + MOI;
 // xoay máy thì đổi đúng bản
-for (const q of [MQ_IPAD, MQ_DOC]) q.addEventListener('change', () => { const moi = banNao(); if (moi === ban) return; ban = moi; reel.poster = M(ANH_CHO[ban]); if (reel.src) { reel.src = nguon(); phat() } });
+for (const q of [MQ_IPAD, MQ_DOC]) q.addEventListener('change', () => { const moi = banNao(); if (moi === ban) return; ban = moi; xongMo(); reel.poster = M(ANH_CHO[ban]); if (reel.src) { reel.src = nguon(); phat() } });
 const tinh = matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData;
-function phat() { if (thay && !tinh && !$('#xem').open) { if (!reel.src) reel.src = nguon(); reel.play().catch(() => {}) } else reel.pause() }
+function phat() { if (thay && !tinh && !dangMo && !$('#xem').open) { if (!reel.src) reel.src = nguon(); reel.play().catch(() => {}) } else reel.pause() }
+// Cảnh mở đầu FX6: chạy một lần rồi tan vào showreel. Cuộn, chạm hay bấm phím là bỏ qua; máy không cho tự phát thì vào thẳng showreel
+const goc = document.documentElement, md = $('#mo-dau'); let dangMo = goc.classList.contains('mo-dau');
+if (dangMo && (scrollY > 40 || tinh)) dangMo = false;
+const hienNut = () => goc.classList.remove('mo-dau');
+function xongMo() {
+  if (!dangMo) return; dangMo = false; hienNut(); clearTimeout(choMo);
+  BO.forEach(s => removeEventListener(s, boQua));
+  phat(); md.classList.add('tan'); goc.classList.remove('mo-dau-toi');
+  setTimeout(() => { md.pause(); md.removeAttribute('src'); md.load(); md.remove() }, 1500);
+}
+const BO = ['pointerdown', 'keydown', 'wheel', 'touchmove', 'scroll'], boQua = e => { if (e.type !== 'scroll' || scrollY > 40) xongMo() };
+let choMo = 0;
+if (dangMo) {
+  md.src = 'video/mo-dau-' + ban + '.mp4' + MOI; md.preload = 'auto';
+  md.onplaying = () => { clearTimeout(choMo); goc.classList.remove('mo-dau-toi') };
+  md.ontimeupdate = () => {
+    if (md.currentTime > 9 && !reel.src) { reel.src = nguon(); reel.preload = 'auto' }   // tải sẵn showreel để nối liền
+    if (md.currentTime > 11.4) hienNut();
+  };
+  md.onended = md.onerror = xongMo; md.play().catch(xongMo);
+  choMo = setTimeout(xongMo, 6000);   // mạng chậm quá thì không bắt người xem chờ
+  BO.forEach(s => addEventListener(s, boQua, { passive: true }));
+} else { goc.classList.remove('mo-dau', 'mo-dau-toi'); md.remove() }
 const io = new IntersectionObserver(e => { thay = e[0].isIntersecting; phat() }, { threshold: .15 }); io.observe(reel);
 // Timeline của showreel: mỗi clip là một cảnh, bấm để nhảy tới, dòng chữ báo cảnh thuộc sản phẩm nào
 const F = 'Chúng Ta Đang Lớn', N = 'Recap ON AIR NOI';

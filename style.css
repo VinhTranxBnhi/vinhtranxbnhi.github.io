@@ -272,3 +272,16 @@ dialog::backdrop{background:#060a0af5}
 dialog[open]::backdrop{animation:nen-xem .6s ease both}dialog[open]>:is(#phan,#xem-ten,#dong){animation:nen-xem .6s ease .35s both}
 }
 @keyframes nen-xem{from{opacity:0}}
+
+/* Cảnh mở đầu FX6 */
+.nguon{margin-top:22px;font-size:12px;line-height:1.5;color:var(--mo)}
+.mo{background:var(--nen)}
+#mo-dau{transition:opacity 1.3s ease-in-out}
+#mo-dau.tan{opacity:0}
+.mo::after,.mo .nut,.tl{transition:opacity 1.6s ease-in-out,background .2s}
+.nav{transition:background .3s,opacity 1.6s ease-in-out}
+.mo h1,.mo-chu p{transition:opacity 1.6s ease-out}
+.mo-dau :is(.nav,.mo .nut,.tl){opacity:0;pointer-events:none}
+.mo-dau .mo::after{opacity:0}
+.mo-dau-toi :is(.mo h1,.mo-chu p){opacity:0}
+.mo-dau #reel{visibility:hidden}
