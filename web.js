@@ -134,14 +134,17 @@ function phat() { if (thay && !tinh && !$('#xem').open) { if (!reel.src) reel.sr
 const io = new IntersectionObserver(e => { thay = e[0].isIntersecting; phat() }, { threshold: .15 }); io.observe(reel);
 // Timeline của showreel: mỗi clip là một cảnh, bấm để nhảy tới, dòng chữ báo cảnh thuộc sản phẩm nào
 const F = 'Chúng Ta Đang Lớn', N = 'Recap ON AIR NOI';
-const CLIP = [[2.2,F],[2,F],[1.8,F],[1.7,'Bạo Lực Học Đường'],[1.4,F],[1.8,N],[2,F],[1.7,F],[1.6,N],[1.6,F],[2,F]], TONG = 19.8;
+const CLIP = [[3,F],[2,F],[1.8,F],[1.7,'Bạo Lực Học Đường'],[1.4,F],[1.8,N],[2,F],[1.7,F],[1.6,N],[1.6,F],[2,F]], TONG = 20.6;
 let dau = 0; CLIP.forEach(c => { c.t = dau; dau += c[0] });
 $('#tl').prepend(...CLIP.map((c, k) => {
   const b = document.createElement('button'); b.type = 'button'; b.style.flexGrow = c[0]; b.setAttribute('aria-label', c[1]);
   b.style.backgroundImage = `url("${A('anh/timeline.jpg')}")`; b.style.backgroundPosition = k * 10 + '% 50%';
   b.onclick = () => { if (reel.src) { reel.currentTime = c.t + .05; nhip() } }; return b }));
 let cu = -1, dai = 0;
-new ResizeObserver(e => dai = e[0].contentRect.width).observe($('#tl'));
+// Mỗi ô chỉ lấy đúng khung của cảnh mình (phủ kín ô), không lộ mảnh ảnh của cảnh bên cạnh
+new ResizeObserver(e => { dai = e[0].contentRect.width; document.querySelectorAll('#tl button').forEach((b, k) => {
+  const w = Math.max(b.clientWidth, b.clientHeight * 16 / 9);
+  b.style.backgroundSize = `${w * 11}px ${w * 9 / 16}px`; b.style.backgroundPosition = `${b.clientWidth / 2 - (k + .5) * w}px 50%` }) }).observe($('#tl'));
 function nhip() {
   const t = reel.currentTime || 0, k = Math.max(0, CLIP.findLastIndex(c => t >= c.t));
   $('#kim').style.transform = `translateX(${t / TONG * dai}px)`;

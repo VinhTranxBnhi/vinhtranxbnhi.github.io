@@ -25,7 +25,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Mở đầu */
 .mo{position:relative;height:var(--cao,100svh);min-height:520px;max-height:1100px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .mo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mo::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e151480,#0e151400 20%,#0e151400 42%,#0e1514e6 82%,#0e1514)}
+.mo::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e1514b8,#0e151400 22%,#0e151400 42%,#0e1514e6 82%,#0e1514)}
 .mo-chu,.tl{position:relative;z-index:1;padding-inline:var(--le)}
 .mo-chu{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 30px;margin-bottom:26px}
 h1{font-size:clamp(82px,19.5vw,330px);font-weight:800;line-height:.86;grid-column:1/-1;white-space:nowrap;margin-bottom:.06em}
