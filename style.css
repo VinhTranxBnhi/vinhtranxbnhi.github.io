@@ -46,7 +46,8 @@ h1{font-size:clamp(82px,19.5vw,330px);font-weight:800;line-height:.86;grid-colum
 @property --tong{syntax:"<color>";inherits:true;initial-value:#3e554d}
 .phim-chu{position:relative;z-index:1;padding-inline:var(--le);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:-.35em}
 .phim-chu h2{font-size:clamp(58px,14.5vw,232px);font-weight:800;line-height:.88;margin-bottom:-.16em}
-.phim-chu div{max-width:270px;margin-bottom:46px}
+.phim-chu div{max-width:300px;margin-bottom:46px}
+.vai{display:block;white-space:nowrap}
 .phim-chu .nut{margin-top:14px}
 .san{margin-inline:clamp(0px,9vw,170px) 0}
 .san img{width:100%;height:auto;aspect-ratio:1.85;object-fit:cover}
@@ -156,8 +157,12 @@ dialog::backdrop{background:#060a0af5}
   .mo-chu{grid-template-columns:1fr;gap:12px;justify-items:start;margin-bottom:20px}
   h1{font-size:21.4vw}
   .phim-chu{flex-direction:column;align-items:start}
-  .phim-chu div{order:-1;margin:0 0 4px}
-  .phim-chu h2{font-size:19.5vw}
+  .phim-chu{gap:14px;margin-bottom:22px}
+  .phim-chu div{margin:0}
+  .kenh{flex-wrap:nowrap;justify-content:space-between;gap:10px}
+  .kenh a:not(.nut){font-size:min(17px,4.4vw);overflow-wrap:normal;white-space:nowrap}
+  .lh::after{background:linear-gradient(#0e151400 24%,#0e1514d9 70%,#0e1514 83%)}
+  .phim-chu h2{font-size:19.5vw;margin-bottom:0}
   .san,.mau{margin-left:0}.san img{aspect-ratio:4/3}
   .cuon button{flex-basis:118px}
   .ngang{gap:34px 12px}
@@ -176,6 +181,7 @@ dialog::backdrop{background:#060a0af5}
   .lh>img{object-position:44% 0;height:84%}
   .nav a:not(.ten){font-size:14px}.nav nav{gap:14px}
 }
+@media(max-width:360px){.kenh{gap:6px}.kenh .nut{padding-inline:14px}.kenh a:not(.nut){font-size:13px}}
 @media(max-width:430px){.nav nav a[href="#ve-minh"]{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
