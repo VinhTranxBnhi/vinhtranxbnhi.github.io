@@ -1,14 +1,14 @@
 ﻿ten,ten_en,mang,vai_tro,cung,khung,link,anh_bia,hien
 Chúng Ta Đang Lớn,Chúng Ta Đang Lớn (short film),phim,dop,,ngang,,anh/phim-6.jpg,co
 Bạo Lực Học Đường,School Violence,phim,quay+dung,,ngang,video/blhd.mp4,anh/blhd.jpg,co
-TVC Thép Bảo Tín 2026,Bao Tin Steel TVC 2026,tvc,quay,,ngang,,anh/bao-tin.jpg,khong
+TVC Thép Bảo Tín 2026,Bao Tin Steel TVC 2026,tvc,quay,,ngang,video/bao-tin.mp4,anh/bao-tin.jpg,co
 Recap ON AIR NOI,ON AIR NOI recap,su-kien,dop+camop+dung,,ngang,video/noi.mp4,anh/noi.jpg,co
-"Lò chén Hoàng Kim, Bình Dương","Hoang Kim pottery kiln, Binh Duong",su-kien,dop+camop+dung,,ngang,,,khong
-Recap K32 VLU,VLU K32 recap,su-kien,camop+dung,Đoàn trường,ngang,,,khong
-Recap sự kiện Hawee,Hawee event recap,su-kien,camop+dung,,ngang,,,khong
+"Lò chén Hoàng Kim, Bình Dương","Hoang Kim pottery kiln, Binh Duong",su-kien,dop+camop+dung,,ngang,video/lo-chen.mp4,anh/lo-chen.jpg,co
+Recap K32 VLU,VLU K32 recap,su-kien,camop+dung,Đoàn trường,ngang,video/k32.mp4,anh/k32.jpg,co
+Recap sự kiện Hawee,Hawee event recap,su-kien,camop+dung,,ngang,video/hawee.mp4,anh/hawee.jpg,co
 Quốc tế Thiếu nhi cùng T&T,Children's Day with T&T,su-kien,quay+dung,,ngang,,,khong
-Côn Đảo,Con Dao,vlog,quay+dung,,ngang,,anh/con-dao.jpg,khong
-Đà Lạt,Da Lat,vlog,quay+dung,,ngang,,,khong
+Côn Đảo,Con Dao,vlog,quay+dung,,ngang,video/con-dao.mp4,anh/con-dao.jpg,co
+Đà Lạt,Da Lat,vlog,quay+dung,,ngang,video/da-lat.mp4,anh/da-lat.jpg,co
 AirX Travel Cup,AirX Travel Cup,ngan,,,doc,video/airx-travel.mp4,anh/airx-travel.jpg,co
 Beam Paws Shampoo Booster,Beam Paws Shampoo Booster,ngan,,,doc,video/beam-booster.mp4,anh/beam-booster.jpg,co
 "Luyến Mall, UGC chi phí nhỏ","Luyen Mall, low-cost UGC",ngan,,,doc,video/luyen-mall-2.mp4,anh/luyen-mall-2.jpg,co
@@ -24,10 +24,19 @@ Beam Paws Laundry Booster,Beam Paws Laundry Booster,ngan,,,doc,video/beam-laundr
 AirX Mug 300ml,AirX Mug 300ml,ngan,,,doc,video/airx-mug.mp4,anh/airx-mug.jpg,co
 "Vĩnh Tường, mẫu trần đơn giản mà sang","Vinh Tuong, simple elegant ceilings",ngan,,,doc,video/mau-tran.mp4,anh/mau-tran.jpg,co
 "Weber, ron epoxy cho bếp",Weber epoxy grout,ngan,,,doc,video/weber-epoxy.mp4,anh/weber-epoxy.jpg,co
-"LIEU, áo dài","LIEU, ao dai",ngan,quay+dung,,doc,,,khong
-"AirX, ly giữ nhiệt 710ml",AirX 710ml tumbler,ngan,,,doc,,anh/airx-710.jpg,khong
-"Beam Paws podcast, chó có hư","Beam Paws podcast, bad dogs?",ngan,,,doc,,anh/beam-podcast-1.jpg,khong
-"Beam Paws podcast, nuôi bé mới","Beam Paws podcast, a new pet",ngan,,,doc,,anh/beam-podcast-2.jpg,khong
-Fox Gundam Store,Fox Gundam Store,ngan,,,doc,,anh/fox-gundam.jpg,khong
-Lenabena xả kho cuối mùa,Lenabena season sale,ngan,,,doc,,anh/lenabena.jpg,khong
-"Vĩnh Tường, thạch cao chống cháy",Vinh Tuong fire-rated board,ngan,,,doc,,anh/vinh-tuong.jpg,khong
+"LIEU, áo dài","LIEU, ao dai",ngan,quay+dung,,doc,video/lieu.mp4,anh/lieu.jpg,co
+"AirX, ly giữ nhiệt 710ml",AirX 710ml tumbler,ngan,,,doc,video/airx-710.mp4,anh/airx-710.jpg,co
+"Beam Paws podcast, chó có hư","Beam Paws podcast, bad dogs?",ngan,,,doc,video/beam-podcast-1.mp4,anh/beam-podcast-1.jpg,co
+"Beam Paws podcast, nuôi bé mới","Beam Paws podcast, a new pet",ngan,,,doc,video/beam-podcast-2.mp4,anh/beam-podcast-2.jpg,co
+Fox Gundam Store,Fox Gundam Store,ngan,,,doc,video/fox-gundam.mp4,anh/fox-gundam.jpg,co
+Lenabena xả kho cuối mùa,Lenabena season sale,ngan,,,doc,video/lenabena.mp4,anh/lenabena.jpg,co
+"Vĩnh Tường, thạch cao chống cháy",Vinh Tuong fire-rated board,ngan,,,doc,video/vinh-tuong.mp4,anh/vinh-tuong.jpg,co
+"Luyến Mall, một video hai thương hiệu","Luyen Mall, one video, two brands",ngan,,,doc,video/luyen-mall-3.mp4,anh/luyen-mall-3.jpg,co
+"Luyến Mall, khóa học và workshop","Luyen Mall, courses and workshops",ngan,,,doc,video/luyen-mall-4.mp4,anh/luyen-mall-4.jpg,co
+AirX Liberty 480ml,AirX Liberty 480ml,ngan,,,doc,video/airx-lyberty.mp4,anh/airx-lyberty.jpg,co
+"AirX Mug, góc làm việc","AirX Mug, on the desk",ngan,,,doc,video/airx-mug-goc-lam-viec.mp4,anh/airx-mug-goc-lam-viec.jpg,co
+"Beam Paws, sữa tắm dầu dừa",Beam Paws coconut oil shampoo,ngan,,,doc,video/beam-dau-dua.mp4,anh/beam-dau-dua.jpg,co
+"Beam Paws, vì sao da chó dễ viêm","Beam Paws, why dog skin gets irritated",ngan,,,doc,video/beam-da-cho.mp4,anh/beam-da-cho.jpg,co
+"Vĩnh Tường, nhận biết tấm chính hãng","Vinh Tuong, spotting genuine boards",ngan,,,doc,video/vt-chinh-hang.mp4,anh/vt-chinh-hang.jpg,co
+"Weber, vì sao ron gạch mau bẩn","Weber, why grout stains",ngan,,,doc,video/weber-sao-ron.mp4,anh/weber-sao-ron.jpg,co
+PGreen tại ngày hội việc làm,PGreen at the job fair,ngan,,,doc,video/pgreen.mp4,anh/pgreen.jpg,co
