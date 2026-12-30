@@ -30,6 +30,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mo-chu{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 30px;margin-bottom:26px}
 h1{font-size:clamp(82px,19.5vw,330px);font-weight:800;line-height:.86;grid-column:1/-1;white-space:nowrap;margin-bottom:.06em}
 .mo-chu p{font-size:clamp(18px,2vw,27px)}
+/* Màn ngang: chữ tên thu gọn về góc trái để ô cửa kính bên phải lộ trọn */
+@media(min-width:761px){h1{font-size:clamp(82px,9vw,170px)}}
 .tl{padding-bottom:20px}
 #tl-ten{font-size:14px;color:var(--kem);margin-bottom:6px;min-height:1.6em}
 .tl-day{position:relative;display:flex;gap:2px;height:clamp(38px,5vw,62px)}
