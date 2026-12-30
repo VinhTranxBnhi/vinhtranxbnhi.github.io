@@ -128,9 +128,11 @@ khung(1);
 // Showreel: chỉ chạy khi đang nhìn thấy; máy tiết kiệm dữ liệu hoặc giảm chuyển động thì để ảnh
 const reel = $('#reel'); let thay = false;
 const dung = matchMedia('(max-aspect-ratio:3/4)').matches;
-if (dung) reel.poster = A('anh/mo-doc.jpg');
+// Đổi ảnh hoặc video đầu trang thì tăng MOI, để máy đã xem không giữ bản cũ
+const MOI = '?v=5', M = p => (window.ANH || {})[p] || p + MOI;
+reel.poster = M(dung ? 'anh/mo-doc.jpg' : 'anh/mo-ngang.jpg');
 const tinh = matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData;
-function phat() { if (thay && !tinh && !$('#xem').open) { if (!reel.src) reel.src = dung ? window.REEL_DOC || 'video/showreel-doc.mp4' : window.REEL || 'video/showreel.mp4'; reel.play().catch(() => {}) } else reel.pause() }
+function phat() { if (thay && !tinh && !$('#xem').open) { if (!reel.src) reel.src = dung ? window.REEL_DOC || 'video/showreel-doc.mp4' + MOI : window.REEL || 'video/showreel.mp4' + MOI; reel.play().catch(() => {}) } else reel.pause() }
 const io = new IntersectionObserver(e => { thay = e[0].isIntersecting; phat() }, { threshold: .15 }); io.observe(reel);
 // Timeline của showreel: mỗi clip là một cảnh, bấm để nhảy tới, dòng chữ báo cảnh thuộc sản phẩm nào
 const F = 'Chúng Ta Đang Lớn', N = 'Recap ON AIR NOI';
@@ -138,7 +140,7 @@ const CLIP = [[3,F],[2,F],[1.8,F],[1.7,'Bạo Lực Học Đường'],[1.4,F],[1
 let dau = 0; CLIP.forEach(c => { c.t = dau; dau += c[0] });
 $('#tl').prepend(...CLIP.map((c, k) => {
   const b = document.createElement('button'); b.type = 'button'; b.style.flexGrow = c[0]; b.setAttribute('aria-label', c[1]);
-  b.style.backgroundImage = `url("${A('anh/timeline.jpg')}")`; b.style.backgroundPosition = k * 10 + '% 50%';
+  b.style.backgroundImage = `url("${M('anh/timeline.jpg')}")`; b.style.backgroundPosition = k * 10 + '% 50%';
   b.onclick = () => { if (reel.src) { reel.currentTime = c.t + .05; nhip() } }; return b }));
 let cu = -1, dai = 0;
 // Mỗi ô chỉ lấy đúng khung của cảnh mình (phủ kín ô), không lộ mảnh ảnh của cảnh bên cạnh
