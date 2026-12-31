@@ -15,6 +15,11 @@
 <link rel="stylesheet" href="style.css?v=9">
 <script>
 // Cảnh mở đầu: giấu nút và menu ngay từ đầu để không nháy. Vào thẳng một mục, máy giảm chuyển động hay tiết kiệm dữ liệu thì bỏ qua
+// Tải lại trang thì về đầu trang và xem lại từ cảnh mở đầu; link chia sẻ vào thẳng một mục vẫn giữ nguyên
+if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload') {
+  window.TAI_LAI = true; history.scrollRestoration = 'manual'; if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  addEventListener('load', () => setTimeout(() => history.scrollRestoration = 'auto', 500));
+}
 if (!location.hash && !matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('mo-dau', 'mo-dau-toi');
 </script>
 </head>
@@ -112,6 +117,6 @@ if (!location.hash && !matchMedia('(prefers-reduced-motion:reduce)').matches && 
   <p id="xem-ten"></p>
 </dialog>
 <script src="cau-hinh.js"></script>
-<script src="web.js?v=7"></script>
+<script src="web.js?v=8"></script>
 </body>
 </html>

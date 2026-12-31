@@ -175,6 +175,7 @@ const tinh = matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.
 function phat() { if (thay && !tinh && !dangMo && !$('#xem').open) { if (!reel.src) reel.src = nguon(); reel.play().catch(() => {}) } else reel.pause() }
 // Cảnh mở đầu FX6: chạy một lần rồi tan vào showreel. Cuộn, chạm hay bấm phím là bỏ qua; máy không cho tự phát thì vào thẳng showreel
 const goc = document.documentElement, md = $('#mo-dau'); let dangMo = goc.classList.contains('mo-dau');
+if (window.TAI_LAI) scrollTo({ top: 0, behavior: 'instant' });   // trình duyệt hay kéo về chỗ đang xem dở
 if (dangMo && (scrollY > 40 || tinh)) dangMo = false;
 const hienNut = () => goc.classList.remove('mo-dau');
 function xongMo() {
