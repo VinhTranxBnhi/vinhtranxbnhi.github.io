@@ -1,0 +1,19 @@
+{
+ "name": "Vinh Trần",
+ "short_name": "Vinh Trần",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "theme_color": "#0e1514",
+ "background_color": "#0e1514",
+ "display": "browser"
+}
